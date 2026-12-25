@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Timofey Vasilyev, data and cloud engineer</title>
+<meta name="claude:search" content="Personal website and CV of Timofey Vasilyev, data and cloud engineer, with Home, About me and CV pages. A slowly turning 3D cloud of dots morphs into a pipeline, schema, database and more while scrolling; it can be dragged and clicked. Minimal black, white and blue, with a dark theme. Also: portfolio, resume, scrollytelling page.">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0c0f);--ink:light-dark(#101114,#f1f2f4);--soft:light-dark(#5b5f68,#a2a7b2);--rule:light-dark(#dddfe3,#2a2d34);--blue:light-dark(#2148f5,#86a0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Geist,Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:500;letter-spacing:-.035em;line-height:1.04;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,6.2vw,84px)}h2{font-size:clamp(34px,4.6vw,60px)}
+p{margin:22px 0 0;max-width:46ch}a{color:inherit;text-underline-offset:5px;text-decoration-color:var(--blue);text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:1320px;margin:auto;padding:0 max(5vw,20px)}
+#stage{grid-column:2;grid-row:1;position:sticky;top:0;height:100vh;height:100svh;cursor:grab;touch-action:pan-y;user-select:none}#stage:active{cursor:grabbing}
+#dots{display:block;position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;color:var(--ink);outline-color:var(--blue)}
+.txt{grid-column:1;grid-row:1}
+section{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:80px 0}
+.soft{color:var(--soft)}
+.tags{list-style:none;padding:0;margin:30px 0 0;display:flex;flex-wrap:wrap;gap:4px 22px;font-weight:500;font-size:19px}
+.lead{list-style:none;padding:0;margin:32px 0 0;font-size:clamp(28px,3.1vw,42px);font-weight:600;letter-spacing:-.03em;line-height:1.22;color:var(--blue);display:flex;flex-wrap:wrap;gap:0 26px}.lead+.tags{margin-top:18px;font-size:17px;font-weight:400;color:var(--soft)}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+section:not(.first)>*{animation:pass linear both;animation-timeline:view()}
+@keyframes pass{0%{opacity:0;transform:translateY(70px);filter:blur(8px)}14%,86%{opacity:1;transform:none;filter:none}100%{opacity:0;transform:translateY(-50px);filter:blur(8px)}}}}
+@media (max-width:760px){main{display:block}#stage{top:52px;height:36vh;height:36svh;z-index:2;background:var(--bg);margin:0 -20px}#stage::after{content:"";position:absolute;inset:100% 0 auto;height:28px;background:linear-gradient(var(--bg),transparent)}section{min-height:64vh;min-height:64svh;padding:44px 0;scroll-margin-top:calc(36svh + 52px)}.first{justify-content:flex-start}#dots{position:absolute;z-index:0}}
+.bar{position:sticky;top:0;z-index:3;height:0;display:flex;justify-content:flex-end;gap:clamp(16px,2.4vw,34px);max-width:1320px;margin:auto;padding:0 max(5vw,20px)}
+.bar a{height:64px;display:flex;align-items:center;text-decoration:none;font-weight:500;font-size:16px;position:relative}
+.bar a::after{content:"";position:absolute;left:0;right:0;bottom:16px;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.8,.2,1)}.bar a:hover::after,.bar a[aria-current]::after{transform:none}
+[hidden]{display:none!important}
+::view-transition-old(root){animation:.45s ease both leave}::view-transition-new(root){animation:.8s cubic-bezier(.2,.8,.2,1) both enter}
+@keyframes leave{to{opacity:0;transform:translateY(-24px)}}@keyframes enter{from{opacity:0;transform:translateY(40px)}}
+@media (max-width:760px){.bar{height:52px;justify-content:space-between;background:var(--bg)}.bar a{height:52px}.bar a::after{bottom:11px}}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none!important}html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar"><a href="#top" data-go="home">Home</a><a href="#about" data-go="about">About me</a><a href="#cv" data-go="cv">CV</a><a href="#contact">Contact</a></header>
+<main id="scene">
+<div id="stage"><canvas id="dots" aria-hidden="true"></canvas></div>
+<div class="txt">
+<div data-view="home" data-page="home">
+
+<style>
+h1 span{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}h1 i{display:block;font-style:normal;animation:up 1s cubic-bezier(.2,.8,.2,1) both}h1 span+span i{animation-delay:.12s}
+@keyframes up{from{transform:translateY(110%)}}
+#top nav{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:30px}#top nav a{padding:8px 0;font-weight:500}
+</style>
+<section id="top" class="first" data-shape="cloud">
+<h1><span><i>Timofey</i></span><span><i>Vasilyev</i></span></h1>
+<p style="font-size:clamp(20px,2vw,25px);line-height:1.4">Data and cloud engineer. I turn raw data into tables people can trust.</p>
+<p class="soft">Studying Business Information Technology at the University of Twente. Open to internships of up to 10 weeks.</p>
+<nav aria-label="Main"><a href="#pipelines">Skills</a><a href="#projects">Projects</a><a href="#cv">CV</a><a href="https://github.com/mmagnummopus">GitHub</a></nav>
+</section>
+
+<section id="pipelines" data-shape="layers">
+<h2>I build pipelines</h2>
+<p>Raw data lands first, gets cleaned second and only then becomes something to analyse. I write each step so it can be run again without creating duplicates.</p>
+<ul class="lead"><li>Python</li><li>SQL</li><li>Databricks</li><li>PySpark</li><li>Airflow</li></ul>
+<ul class="tags"><li>ETL and ELT</li><li>Delta tables</li><li>Java</li></ul>
+</section>
+
+<section id="databases" data-shape="schema">
+<h2>I design databases</h2>
+<p>I put the rules in the schema, so bad data is refused at the door. I work with normalised models for applications and star schemas for analysis.</p>
+<ul class="lead"><li>Data modelling</li></ul>
+<ul class="tags"><li>PostgreSQL</li><li>SQLite</li><li>Star schemas</li><li>OLAP cubes</li><li>Triggers and constraints</li></ul>
+</section>
+
+<section id="cloud" data-shape="database">
+<h2>I work in the cloud</h2>
+<p>I choose managed services that suit the job and the budget, then plan for encrypted connections and accounts that can only touch what they need.</p>
+<ul class="lead"><li>Azure</li><li>AWS</li><li>Terraform</li></ul>
+<ul class="tags"><li>Amazon RDS</li><li>Supabase</li></ul>
+</section>
+
+<section id="testing" data-shape="check">
+<h2>I test data like code</h2>
+<p>A pipeline that fails loudly beats one that is quietly wrong. Mine look for duplicates, gaps and impossible values before anything moves on.</p>
+<ul class="lead"><li>Data quality</li></ul>
+<ul class="tags"><li>Automated checks</li><li>pytest</li><li>Git</li></ul>
+</section>
+
+<style>
+.how{margin:34px 0 0;display:grid;gap:20px}#people .tags{font-size:17px;font-weight:400;color:var(--soft)}.how dt{font-weight:500;font-size:21px;letter-spacing:-.01em}.how dd{margin:3px 0 0;color:var(--soft);max-width:46ch}
+</style>
+<section id="people" data-shape="people">
+<h2>I take the lead</h2>
+<p>In project teams I am usually the chairman. I run the meetings, keep the plan clear and make sure decisions get made.</p>
+<dl class="how">
+<div><dt>Scrum and Agile</dt><dd>I work in short sprints with regular reviews, and have delivered a client project that way.</dd></div>
+<div><dt>Requirements first</dt><dd>I turn loose wishes into clear requirements and user stories the whole team can follow.</dd></div>
+<div><dt>Plain explanations</dt><dd>In fluent English or native Russian, to developers and to clients.</dd></div>
+</dl>
+</section>
+
+<style>
+details{border-top:1px solid var(--rule);interpolate-size:allow-keywords}.list{margin-top:32px}.list details:last-child{border-bottom:1px solid var(--rule)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;font-size:21px;font-weight:500;transition:padding .35s,color .35s}
+summary::-webkit-details-marker{display:none}summary:hover,details[open] summary{color:var(--blue);padding-left:12px}
+summary span{font-size:15px;font-weight:400;color:var(--soft);text-align:right}
+details p{margin:0;padding:0 0 20px 12px}
+details::details-content{block-size:0;overflow:clip;transition:block-size .45s cubic-bezier(.2,.8,.2,1),content-visibility .45s allow-discrete}details[open]::details-content{block-size:auto}
+</style>
+<section id="projects" data-shape="table">
+<h2>Projects</h2>
+<div class="list">
+<details name="p" open><summary>Coinvision <span>Databricks, PostgreSQL</span></summary><p>A crypto price platform, in progress. Binance prices move through bronze, silver and gold tables with a quality gate in between. A price-range forecast is the next step.</p></details>
+<details name="p"><summary>Sharin <span>PostgreSQL, Supabase</span></summary><p>A mobile app for student housemates to share duties and lend things. Team of two: I own the product, architecture and database, and my co-founder builds the Flutter app.</p></details>
+<details name="p"><summary>FEMA disaster data <span>SQL, Python, Tableau</span></summary><p>447,053 rows of public US disaster data, from raw files to a warehouse and dashboards. In a team of four, I coordinated the work, designed the 12-table schema and linked the scorecard to its KPIs.</p></details>
+<details name="p"><summary>eMagiz ticketing <span>Java, PostgreSQL</span></summary><p>A support ticketing system built with a Scrum team in 10 weeks. I owned the database schema, diagrams and requirements, and contributed to the Java backend.</p></details>
+</div>
+</section>
+
+<style>
+.mail{font-size:clamp(19px,2.5vw,30px);font-weight:500;letter-spacing:-.02em;overflow-wrap:anywhere;margin-top:30px}
+#copy{align-self:flex-start;margin-top:26px;font:500 17px Geist,Inter,sans-serif;min-height:48px;padding:0 24px;border:0;border-radius:99px;background:var(--blue);color:var(--bg);cursor:pointer;transition:scale .25s}#copy:hover{scale:1.05}
+</style>
+<section id="contact" data-shape="at">
+<h2>Let’s talk data</h2>
+<p>Looking for a data or cloud engineering intern? Write to me.</p>
+<a class="mail" href="mailto:tvasilyevbusiness@gmail.com">tvasilyevbusiness@gmail.com</a>
+<button id="copy" type="button">Copy email</button>
+</section>
+</div>
+
+<style>
+.road{list-style:none;margin:26px 0 0;font-size:16px;padding:0}.road li{line-height:1.45;padding:0 0 18px 30px;position:relative;max-width:48ch;color:var(--soft)}
+.road li::before{content:"";position:absolute;left:0;top:.5em;width:11px;height:11px;border-radius:50%;background:var(--blue)}.road li:not(:last-child)::after{content:"";position:absolute;left:5px;top:1.5em;bottom:-.3em;width:1px;background:var(--rule)}
+.road b{display:block;color:var(--ink);font-weight:500;font-size:20px}
+</style>
+<div data-view="about" data-page="about" hidden>
+<section id="about" class="first" data-shape="person">
+<h1 style="font-size:clamp(40px,5.4vw,72px)">Hi, I’m Timofey</h1>
+<p style="font-size:clamp(20px,2vw,25px);line-height:1.4">I like the part of technology most people never see: the data underneath, and whether it can be trusted.</p>
+<p class="soft">I study Business Information Technology at the University of Twente in Enschede, so I look at a system from two sides: how it is built and why someone needs it. In team projects, I am usually the one who takes the lead.</p>
+</section>
+<section id="story" data-shape="helix">
+<h2>How I got here</h2>
+<ol class="road">
+<li><b>Yandex Lyceum</b>Built my foundation in Python, object-oriented design, NumPy and SQLite, and applied it in two projects.</li>
+<li><b>School and IB Diploma</b>Completed a double programme, graduating from school with honours. Wrote a 40-page research paper, my first work with large datasets.</li>
+<li><b>University of Twente</b>Began using SQL to clean and process real data, then progressed to transactional databases and larger projects.</li>
+<li><b>Clients and my own product</b>Worked with front-end, back-end and DevOps teammates, turning customer feedback directly into improvements. Co-founded an app.</li>
+<li><b>Professional tools</b>Expanded into the modern data stack: Databricks, PySpark, Airflow, Terraform, Azure and AWS.</li>
+<li><b>Growing into a data engineer</b>I can follow a data problem from raw source to trusted table, and explain each decision on the way.</li>
+</ol>
+</section>
+<section id="values" data-shape="lattice">
+<h2>What I care about</h2>
+<dl class="how">
+<div><dt>Simple over clever</dt><dd>The next person should understand my work without calling me.</dd></div>
+<div><dt>Rules over hope</dt><dd>If something must be true, the system should enforce it.</dd></div>
+<div><dt>Honest numbers</dt><dd>I would rather show a gap in the data than hide it.</dd></div>
+</dl>
+</section>
+<section id="next" data-shape="globe">
+<h2>What’s next</h2>
+<p>I am looking for an internship of up to 10 weeks in data or cloud engineering, with a team that works on real pipelines and will review my work critically.</p>
+<p class="soft">I speak Russian, English, German and Dutch, and some Italian.</p>
+<ul class="tags"><li><a href="#cv">See my CV</a></li><li><a href="#contact">Get in touch</a></li></ul>
+</section>
+</div>
+</div>
+</main>
+
+<style>
+.cv{max-width:980px;margin:auto;padding:clamp(80px,9vw,120px) max(5vw,20px) 90px;font-size:16px}
+.cv h1{font-size:clamp(38px,5vw,60px)}.cv header p{margin-top:12px;max-width:none}
+.cv .row{display:grid;grid-template-columns:180px minmax(0,1fr);gap:10px 36px;border-top:1px solid var(--rule);padding:28px 0}.cv header+.row{margin-top:36px}
+.cv h2{font-size:20px;letter-spacing:-.01em;line-height:1.4;color:var(--blue)}.cv p{margin:0;max-width:68ch}
+.cv h3{font-size:18px;font-weight:500;margin:0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px}.cv h3 span{font-weight:400;font-size:15px;color:var(--soft)}
+.cv .job+.job{margin-top:22px}.cv ul{margin:6px 0 0;padding-left:18px;max-width:68ch}.cv li{margin:3px 0}
+.cv dl{margin:0;display:grid;gap:8px}.cv dl div{display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px}.cv dt{color:var(--soft)}.cv dd{margin:0}.cv strong{font-weight:600}
+@media (max-width:640px){.cv .row{grid-template-columns:minmax(0,1fr)}.cv dl div{grid-template-columns:minmax(0,1fr);gap:0}}
+@media print{@page{size:A4;margin:11mm 14mm}:root{color-scheme:light!important}.bar,#scene{display:none!important}.cv{padding:0;font-size:9.5pt;line-height:1.34;max-width:none}.cv h1{font-size:26pt}.cv header+.row{margin-top:14px}.cv .row{padding:8px 0;grid-template-columns:28mm minmax(0,1fr);gap:0 6mm}.cv h2{font-size:11.5pt}.cv h3{font-size:11.5pt}.cv .job{break-inside:avoid}.cv .job+.job{margin-top:7px}.cv ul{margin-top:2px}.cv li{margin:1px 0}.cv dl{gap:3px}}
+</style>
+<article class="cv" id="cv" data-view="cv" data-page="cv" hidden>
+<header><h1>Timofey Vasilyev</h1><p style="font-size:21px">Data and cloud engineer</p>
+<p class="soft">Enschede, the Netherlands &nbsp; <a href="mailto:tvasilyevbusiness@gmail.com">tvasilyevbusiness@gmail.com</a> &nbsp; <a href="https://github.com/mmagnummopus">github.com/mmagnummopus</a></p></header>
+<div class="row"><h2>Profile</h2><p>Business Information Technology student who builds data pipelines and the databases behind them in Python, SQL and Java. Usually leads project teams as chairman. Looking for a data or cloud engineering internship of up to 10 weeks.</p></div>
+<div class="row"><h2>Skills</h2><dl>
+<div><dt>Data engineering</dt><dd><strong>Python, SQL, Databricks, PySpark, Airflow, data quality</strong>, ETL and ELT, Delta tables, Java, pytest</dd></div>
+<div><dt>Databases</dt><dd><strong>Data modelling</strong>, PostgreSQL, SQLite, star schemas, OLAP cubes</dd></div>
+<div><dt>Cloud</dt><dd><strong>Azure, AWS, Terraform</strong>, Amazon RDS, Supabase</dd></div>
+<div><dt>Analysis</dt><dd>Tableau, Orange, machine learning, financial analysis</dd></div>
+<div><dt>Leadership</dt><dd><strong>Project chairman and team lead, Scrum, Agile</strong>, requirements, process management</dd></div>
+<div><dt>Tools</dt><dd>GitHub, Git, Trello, Slack, Microsoft Teams, draw.io, Mendix</dd></div>
+<div><dt>Diagrams</dt><dd>ERD, DFD, UML class diagrams, UML use case diagrams</dd></div>
+</dl></div>
+<div class="row"><h2>Projects</h2><div>
+<div class="job"><h3>Coinvision, crypto price platform <span>2026 to now</span></h3><ul><li>Databricks pipeline with bronze, silver and gold layers that produces 87,729 rows of hourly price features.</li><li>PostgreSQL schema for the website, designed for AWS RDS.</li><li>Quality gate for duplicates, gaps and impossible prices, plus 53 test functions.</li></ul></div>
+<div class="job"><h3>Sharin, app for student housemates <span>Co-founder, 2026 to now</span></h3><ul><li>Own the product, architecture and database in a team of two.</li><li>Designed a 13-table PostgreSQL schema on Supabase with triggers and an append-only rating ledger, covered by 20 tests.</li></ul></div>
+<div class="job"><h3>FEMA disaster data, business intelligence <span>University, 2026</span></h3><ul><li>Coordinated a team of four working with 447,053 rows of public data.</li><li>Designed the 12-table normalised schema and linked the balanced scorecard to its KPIs.</li></ul></div>
+<div class="job"><h3>eMagiz, support ticketing system <span>University, 2026</span></h3><ul><li>Owned the database schema, UML diagrams and requirements in a 10-week Scrum project for a client.</li><li>Contributed to a Java backend with hand-written SQL.</li></ul></div>
+<div class="job"><h3>Smaller projects</h3><ul><li>Weather wallpaper: Python desktop app using a weather API and SQLite.</li><li>Tesla Supercharger maintenance: process model in BPMN and a Mendix prototype.</li><li>Skip-Bo: the card game in Java.</li></ul></div>
+</div></div>
+<div class="row"><h2>Education</h2><div class="job"><h3>BSc Business Information Technology <span>2025 to now</span></h3><p>University of Twente, Enschede</p></div></div>
+<div class="row"><h2>Languages</h2><p>Russian (native), English (fluent), German (B2), Dutch (B1/B2), Italian (A2)</p></div>
+</article>
+<script>
+{
+const cv=document.getElementById('dots'),stage=document.getElementById('stage'),scene=document.getElementById('scene');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,small=()=>innerWidth<=760,N=innerWidth<=760?8000:16000;
+const R=Math.random,TAU=Math.PI*2,sp=k=>(R()-.5)*k;
+// ---------- 3D shapes. A point is [x,y,z] or [x,y,z, vx,vy,vz]; points with a velocity travel that far, fade and start again.
+const ball=(x,y,z,r,fill=.3)=>{const u=R()*2-1,a=R()*TAU,q=Math.sqrt(1-u*u),d=r*Math.cbrt(1-fill*R());return [x+q*Math.cos(a)*d,y+u*d,z+q*Math.sin(a)*d]};
+const box=(x,y,z,w,h,d)=>{const p=[sp(1),sp(1),sp(1)],A=[h*d,w*d,w*h];let q=R()*(A[0]+A[1]+A[2]),k=q<A[0]?0:q<A[0]+A[1]?1:2;p[k]=R()<.5?-.5:.5;return [x+p[0]*w,y+p[1]*h,z+p[2]*d]};
+const ring=(r,tilt)=>{const a=R()*TAU,b=a+.5,w=1+sp(.05),f=t=>[Math.cos(t)*r*w,Math.sin(t)*r*tilt,Math.sin(t)*r*w],p=f(a),e=f(b);return [...p,e[0]-p[0],e[1]-p[1],e[2]-p[2]]};
+const go=(a,b,j=.02)=>{const p=a.map(v=>v+sp(j));return [...p,b[0]-a[0],b[1]-a[1],b[2]-a[2]]};
+const sheet=paint=>{const c=document.createElement('canvas');c.width=c.height=240;const x=c.getContext('2d',{willReadFrequently:true});paint(x);const d=x.getImageData(0,0,240,240).data,on=[];for(let i=0;i<57600;i++)if(d[i*4+3]>120)on.push(i);return depth=>{const q=on[R()*on.length|0];return [(q%240+R())/125-.96,.96-(q/240+R())/125,sp(depth)]}};
+const tick=sheet(c=>{c.lineWidth=30;c.lineCap=c.lineJoin='round';c.beginPath();c.moveTo(42,128);c.lineTo(98,182);c.lineTo(200,66);c.stroke()});
+const atSign=sheet(c=>{c.font='600 200px Arial,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('@',120,122)});
+const tables=[[0,0,.3,.66,.54],[-.74,.62,-.2,.5,.4],[.74,.62,-.2,.5,.4],[-.74,-.62,-.2,.5,.4],[.74,-.62,-.2,.5,.4]];
+const slab=([x,y,z,w,h])=>R()<.38?box(x,y+h/2-.05,z,w,.1,.07):[x+sp(w),y+h/2-.17-(R()*4|0)/4*(h-.12)+sp(.012),z+sp(.05)];
+const figure=(x,y,z,k)=>{if(R()<.36)return ball(x,y+.36*k,z,.23*k,.15);const u=Math.acos(R()),a=R()*TAU;return [x+Math.sin(u)*Math.cos(a)*.43*k,y-.36*k+Math.cos(u)*.42*k,z+Math.sin(u)*Math.sin(a)*.27*k]};
+const puffs=[[-.52,-.08,.02,.36],[-.1,.2,.05,.48],[.4,.04,-.05,.4],[.74,-.14,0,.25],[.02,-.08,.32,.36],[.08,-.05,-.34,.36]];
+const make={
+ cloud(){if(R()<.8){const p=ball(...puffs[R()*6|0],.45);if(p[1]<-.34)p[1]=-.34+sp(.05);return p}return [Math.round(sp(13))/9,-.4,Math.round(sp(5))/9,0,-.72,0]},
+ layers(){const q=R();if(q<.2)return ball(-.86,0,0,.44,.95);if(q<.44)return [(R()*7|0)/6*.5-.25+sp(.014),(R()*9|0)/8*.9-.45+sp(.014),(R()*7|0)/6*.5-.25+sp(.014)];if(q<.64)return box(.88,0,0,.36,.36,.36);
+  const y=(R()*9|0)/8*.9-.45,z=(R()*7|0)/6*.5-.25;return R()<.5?go([-.8,sp(.6),sp(.5)],[-.25,y,z],0):go([.25,y,z],[.72,y*.36,z*.6],0)},
+ schema(){const q=R();if(q<.76)return slab(tables[R()<.32?0:1+(R()*4|0)]);const t=tables[1+(R()*4|0)],a=[t[0]*.72,t[1]*.72,-.12],b=[t[0]*.36,t[1]*.38,.24];if(q<.84){const u=R();return a.map((v,k)=>v+(b[k]-v)*u)}return R()<.7?go(a,b):go(b,a)},
+ database(){const q=R(),k=(R()*3|0)-1,y=k*.46,a=R()*TAU;if(q<.56)return [Math.cos(a)*.6,y+sp(.35),Math.sin(a)*.6];if(q<.82){const d=.6*Math.sqrt(R());return [Math.cos(a)*d,y+(R()<.5?-.175:.175),Math.sin(a)*d]}
+  if(q<.92)return ring(.98,.12);const d=.82+R()*.2;return [Math.cos(a)*d,-.85,Math.sin(a)*d,0,1.7,0]},
+ check(){return R()<.8?tick(.32):ring(1.02,.28)},
+ chart(){const i=R()*5|0,h=[.5,.85,.68,1.15,1.5][i],x=(i-2)*.38,z=0;return R()<.86?box(x,h/2-.78,z,.25,h,.25):[x+sp(.2),h-.7,z+sp(.2),0,.4,0]},
+ people(){const q=R();if(q<.4)return figure(0,-.05,.25,1.15);if(q<.62)return figure(-.72,-.05,-.25,.85);if(q<.84)return figure(.72,-.05,-.25,.85);const c=[[0,.38,.25],[-.72,.26,-.25],[.72,.26,-.25]],a=R()*3|0;return go(c[a],c[(a+1+(R()*2|0))%3],.03)},
+ table(){const l=R()*3|0,z=.42-l*.42;if(R()<.1)return [-.8,.32-(R()*6|0)*.2+sp(.05),.46,1.6,0,0];if(R()<.25)return box(0,.58,z,1.7,.14,.04);const r=R()*6|0,k=R()*4|0;return [k*.43-.85+R()*(.38-(r*7+k*11)%5*.03),.32-r*.2+sp(.07),z]},
+ at(){return R()<.84?atSign(.26):ring(1.05,.3)},
+ person(){return R()<.8?figure(0,-.1,0,1.75):ring(1.08,.22)},
+ helix(){const y=sp(1.9),a=y*3.6,s=R()<.5?0:Math.PI;if(R()<.62)return [Math.cos(a+s)*.55+sp(.07),y,Math.sin(a+s)*.55+sp(.07)];if(R()<.6){const v=(R()*15|0)/14*1.8-.9,u=sp(1.05);return [Math.cos(v*3.6)*u,v,Math.sin(v*3.6)*u]}return [sp(.2),-.95,sp(.2),0,1.9,0]},
+ lattice(){const g=()=>((R()*6|0)/5-.5)*1.15;if(R()<.6)return ball(g(),g(),g(),.03,1);const a=[g(),g(),g()],k=R()*3|0,b=[...a];a[k]=-.575;b[k]=.575;if(R()<.5){a[k]=sp(1.15);return a}return go(a,b,0)},
+ globe(){const q=R();if(q<.8){let u=R()*Math.PI,a=R()*TAU;R()<.5?u=(1+(R()*9|0))/10*Math.PI:a=(R()*14|0)/14*TAU;return [Math.sin(u)*Math.cos(a)*.76,Math.cos(u)*.76,Math.sin(u)*Math.sin(a)*.76]}return ring(1.06,.35)}
+};
+const spins={cloud:.35,database:1,helix:1,lattice:1,globe:1}; // full slow turns; the rest sway so they stay readable
+// ---------- WebGL
+const gl=cv.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:true});
+const cache={};let buf=()=>null,U,L,ready=false;
+if(gl){
+const vs=`attribute vec3 a,av,b,bv;attribute vec4 s;uniform float t,f,ra,rb,tx,px,dark;uniform vec2 fit,mid,m;uniform vec3 rip;uniform vec3 ink,blue;varying vec4 c;
+vec3 turn(vec3 p,float r){float k=cos(r),q=sin(r);return vec3(p.x*k+p.z*q,p.y,p.z*k-p.x*q);}
+vec4 live(vec3 p,vec3 v){float o=1.;if(dot(v,v)>0.){float u=fract(s.x+t*.075*(.6+s.y*.8));p+=v*u;o=smoothstep(0.,.14,u)*smoothstep(1.,.86,u);}return vec4(p,o);}
+void main(){
+ vec4 A=live(a,av),B=live(b,bv);float p=smoothstep(0.,1.,f*1.7-s.z*.7),w=sin(p*3.14159);
+ vec3 q=mix(turn(A.xyz,ra),turn(B.xyz,rb),p);float o=mix(A.w,B.w,p);
+ q=turn(q,w*(1.1+s.y*.9));q*=1.+w*.22*(s.x-.2);
+ q+=vec3(sin(q.y*3.1+t*.34+s.x*6.),sin(q.z*2.7+t*.29+s.y*6.),sin(q.x*3.3+t*.31+s.z*6.))*(.011+.3*w);
+ float cx=cos(tx),sx=sin(tx);q=vec3(q.x,q.y*cx-q.z*sx,q.y*sx+q.z*cx);
+ float sweep=mod(t*.17,1.)*3.8-1.9,glow=exp(-pow((q.y+q.x*.35-sweep)*5.,2.));
+ q.z+=glow*.09;
+ float d=3.6/(3.6-q.z);vec2 e=q.xy*d;
+ vec2 g=e-m;float l=length(g)+.0001;e+=g/l*.2*exp(-l*l*14.);
+ vec2 h=e-rip.xy;float k=length(h)+.0001,wave=exp(-pow((k-rip.z*.8)*6.,2.))*exp(-rip.z*1.3);e+=h/k*wave*.2;
+ gl_Position=vec4(e*fit+mid,0.,1.);
+ float hue=clamp(step(.86,s.w)+glow*.85+wave*1.5,0.,1.);
+ gl_PointSize=px*(1.05+s.y*1.15+glow*.9+wave*1.6)*d*d;
+ float near=clamp(.5+q.z*.55,.12,1.);
+ c=vec4(mix(ink,blue,hue),o*near*mix(.82,.78,dark));}`;
+const fs=`precision mediump float;varying vec4 c;void main(){float r=length(gl_PointCoord-.5);float o=c.a*smoothstep(.5,.28,r);gl_FragColor=vec4(c.rgb*o,o);}`;
+const pr=gl.createProgram();for(const [k,src] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const h=gl.createShader(k);gl.shaderSource(h,src);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(h));gl.attachShader(pr,h)}
+gl.linkProgram(pr);gl.useProgram(pr);ready=gl.getProgramParameter(pr,gl.LINK_STATUS);
+U=Object.fromEntries(['t','f','ra','rb','tx','px','dark','fit','mid','m','rip','ink','blue'].map(k=>[k,gl.getUniformLocation(pr,k)]));L=Object.fromEntries(['a','av','b','bv','s'].map(k=>[k,gl.getAttribLocation(pr,k)]));
+const fill=d=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);return b};
+buf=k=>{if(!cache[k]){const d=new Float32Array(N*6);for(let i=0;i<N;i++)d.set(make[k](),i*6);cache[k]=fill(d)}return cache[k]};
+fill(Float32Array.from({length:N*4},R));gl.enableVertexAttribArray(L.s);gl.vertexAttribPointer(L.s,4,gl.FLOAT,false,0,0);
+for(const k of ['a','av','b','bv'])gl.enableVertexAttribArray(L[k]);gl.enable(gl.BLEND);
+}
+const use=(k,p,v)=>{gl.bindBuffer(gl.ARRAY_BUFFER,buf(k));gl.vertexAttribPointer(L[p],3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(L[v],3,gl.FLOAT,false,24,12)};
+// ---------- pages and scroll position
+const views=[...document.querySelectorAll('[data-view]')];let view='home',secs=[],pos=null,jump=null,last='cloud';
+const mix=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+const collect=()=>{secs=[...document.querySelectorAll(`[data-page="${view}"] section`)]};
+const where=()=>{const m=small()?innerHeight*.68:innerHeight/2;let v=0;for(let i=0;i<secs.length-1;i++){const a=secs[i].getBoundingClientRect(),b=secs[i+1].getBoundingClientRect(),span=Math.min(a.height,b.height)*.45;v+=mix((m-b.top+span)/(2*span))}return v};
+let W=0,H=0,D=1,yaw=0,vyaw=0,drag=null,tm=[0,0],mo=[9,9],tilt=[0,0],rip=[0,0,9],n=0,ink=[0,0,0],blue=[0,0,1],dark=0,clock=0,prev=0,raf=0;
+const probe=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
+const rgb=c=>{probe.fillStyle=c;probe.fillRect(0,0,1,1);return [...probe.getImageData(0,0,1,1).data].slice(0,3).map(v=>v/255)};
+const spot=()=>{const r=stage.getBoundingClientRect(),c=cv.getBoundingClientRect(),k=Math.min(r.width,r.height)*(small()?.4:.41);return {x:r.left+r.width/2-c.left,y:r.top+r.height/2-c.top,k,ox:c.left,oy:c.top}};
+function draw(ms){
+ const dt=Math.min(.05,(ms-prev)/1000||0);prev=ms;if(!still)clock+=dt;
+ if(!ready||scene.hidden||!W)return;
+ if(n++%30===0){const s=getComputedStyle(cv);ink=rgb(s.color);blue=rgb(s.outlineColor);dark=ink[0]>.5?1:0}
+ let A,B,f;
+ const target=where();pos=pos===null||still?target:pos+(target-pos)*(1-Math.exp(-dt*4.2));
+ if(jump){jump.f+=dt/2.4;A=jump.from;B=secs[0].dataset.shape;f=Math.min(1,jump.f);pos=target<.5?0:target;if(f>=1||still)jump=null}
+ if(!jump){const i=Math.min(Math.floor(pos+1e-4),secs.length-1);f=Math.max(0,pos-i);A=secs[i].dataset.shape;B=secs[Math.min(i+1,secs.length-1)].dataset.shape}
+ last=f>.5?B:A;
+ if(!drag){yaw+=vyaw*dt;vyaw*=Math.exp(-dt*1.6);yaw*=Math.exp(-dt*.25)}
+ const e=1-Math.exp(-dt*3);tilt[0]+=(tm[0]-tilt[0])*e;tilt[1]+=(tm[1]-tilt[1])*e;rip[2]+=dt;
+ const angle=k=>(spins[k]?clock*.17*spins[k]:Math.sin(clock*.28)*.38)+yaw+tilt[0]*.35;
+ const s=spot();gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.blendFunc(gl.ONE,dark?gl.ONE:gl.ONE_MINUS_SRC_ALPHA);
+ use(A,'a','av');use(B,'b','bv');
+ for(const [k,v] of [['t',clock],['f',f],['ra',angle(A)],['rb',angle(B)],['tx',.2+tilt[1]*.22],['px',D*(small()?1.15:1.5)],['dark',dark]])gl.uniform1f(U[k],v);
+ gl.uniform2f(U.fit,2*s.k/W,2*s.k/H);gl.uniform2f(U.mid,2*s.x/W-1,1-2*s.y/H);gl.uniform2f(U.m,...mo);gl.uniform3f(U.rip,...rip);gl.uniform3f(U.ink,...ink);gl.uniform3f(U.blue,...blue);
+ gl.drawArrays(gl.POINTS,0,N);
+}
+const loop=ms=>{draw(ms);raf=still?0:requestAnimationFrame(loop)};
+const ro=new ResizeObserver(()=>{D=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*D;cv.height=H*D;if(still)draw(0)});ro.observe(cv);
+if(still)addEventListener('scroll',()=>draw(0),{passive:true});else raf=requestAnimationFrame(loop);
+// ---------- pointer: tilt, push, drag to turn, click for a wave
+const local=e=>{const s=spot();return [(e.clientX-s.ox-s.x)/s.k,-(e.clientY-s.oy-s.y)/s.k]};
+addEventListener('pointermove',e=>{tm=[e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1];if(!still)mo=e.pointerType==='touch'?[9,9]:local(e);if(drag!==null){const d=e.clientX-drag;drag=e.clientX;yaw+=d*.007;vyaw=vyaw*.7+d*.12}},{passive:true});
+stage.addEventListener('pointerdown',e=>{drag=e.clientX;vyaw=0;if(!still)rip=[...local(e),0]});
+for(const k of ['pointerup','pointercancel'])addEventListener(k,()=>{drag=null});
+document.documentElement.addEventListener('pointerleave',()=>{mo=[9,9];tm=[0,0]});
+// ---------- routing between Home, About me and CV by address (#about, #cv)
+const route=first=>{
+ const el=document.getElementById(location.hash.slice(1))||document.getElementById('top'),to=(el.closest('[data-view]')||views[0]).dataset.view,change=to!==view||first;
+ const apply=()=>{
+  if(change){const was=scene.hidden;view=to;views.forEach(v=>v.hidden=v.dataset.view!==to);scene.hidden=to==='cv';collect();if(!first&&secs.length&&!was)jump={from:last,f:0};pos=null}
+  document.querySelectorAll('.bar a').forEach(a=>a.dataset.go===to?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(change&&(!first||el.id!=='top'))/^(top|about|cv)$/.test(el.id)?scrollTo({top:0,behavior:'instant'}):el.scrollIntoView({behavior:'instant'});
+  if(still)draw(0)};
+ if(change&&!first&&!still&&document.startViewTransition)document.startViewTransition(apply);else apply()};
+addEventListener('hashchange',()=>route(false));route(true);
+const b=document.getElementById('copy');
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('tvasilyevbusiness@gmail.com');b.textContent='Copied'}catch{b.textContent='Select the address to copy'}setTimeout(()=>b.textContent='Copy email',2000)});
+// prepare the remaining shapes while the page is idle
+const todo=Object.keys(make),prep=()=>{if(todo.length&&ready){buf(todo.shift());setTimeout(prep,60)}};setTimeout(prep,500);
+}
+</script>
+</body>
+</html>
